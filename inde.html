@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animettyes - Votre Portail d'Anime</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables et Reset */
+        :root {
+            --primary: #ff4081;
+            --primary-dark: #c60055;
+            --primary-light: #ff79b0;
+            --secondary: #536dfe;
+            --dark: #121212;
+            --dark-light: #1e1e1e;
+            --darker: #0a0a0a;
+            --light: #f5f5f5;
+            --text: #e0e0e0;
+            --text-muted: #aaa;
+            --card-bg: #1a1a1a;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            --radius: 10px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Effets de fond animés */
+        .background-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.05;
+            filter: blur(40px);
+            animation: float 20s infinite linear;
+        }
+
+        .floating-circle:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-circle:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            background: var(--secondary);
+            bottom: 10%;
+            right: 10%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            33% {
+                transform: translate(30px, -50px) rotate(120deg);
+            }
+            66% {
+                transform: translate(-20px, 20px) rotate(240deg);
+            }
+        }
+
+        /* Header */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 64, 129, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo-text {
+            font-family: 'Roboto Slab', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation */
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-light);
+        }
+
+        /* Barre de recherche */
+        .search-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 64, 129, 0.3);
+            border-radius: 25px;
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(255, 64, 129, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            color: var(--primary);
+        }
+
+        /* Boutons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 64, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            border: 1px solid rgba(255, 64, 129, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 64, 129, 0.1);
+            border-color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 20px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-family: 'Roboto Slab', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Filtres */
+        .filters-section {
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .filter-tag {
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 64, 129, 0.2);
+            border-radius: 20px;
+            color: var(--text);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .filter-tag:hover,
+        .filter-tag.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Grille d'anime */
+        .anime-section {
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2rem;
+            color: var(--text);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .anime-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .anime-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 4px 12px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .card-badge.new {
+            background: var(--secondary);
+        }
+
+        .card-badge.popular {
+            background: #ff9800;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .anime-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .anime-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .watch-btn {
+            background: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .anime-card:hover .watch-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-info {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-size: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .card-rating {
+            color: #ffd700;
+        }
+
+        /* Player Section */
+        .player-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .player-container {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+        }
+
+        .video-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .player-controls {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .episode-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .episode-btn {
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 64, 129, 0.2);
+            border-radius: 5px;
+            color: var(--text);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .episode-btn:hover,
+        .episode-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: rgba(10, 10, 10, 0.9);
+            padding: 60px 20px 30px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(255, 64, 129, 0.2);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-column h4 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .search-box {
+                width: 250px;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .anime-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .anime-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .video-placeholder {
+                height: 300px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .nav-link {
+                font-size: 0.85rem;
+            }
+            
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .filter-tags {
+                justify-content: flex-start;
+            }
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Effets de fond animés -->
+    <div class="background-effects">
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">A</div>
+                <div class="logo-text">Animettyes</div>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#home" class="nav-link active">Accueil</a>
+                <a href="#trending" class="nav-link">Tendances</a>
+                <a href="#popular" class="nav-link">Populaires</a>
+                <a href="#new" class="nav-link">Nouveautés</a>
+                <a href="#genres" class="nav-link">Genres</a>
+                <a href="#movies" class="nav-link">Films</a>
+            </nav>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Rechercher un anime...">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <a href="#login" class="btn btn-secondary">
+                    <i class="fas fa-user"></i> Connexion
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content reveal">
+            <h1 class="hero-title">Explorez l'Univers Infini des Anime</h1>
+            <p class="hero-subtitle">Découvrez, regardez et partagez vos anime préférés. Des milliers de titres disponibles en streaming HD avec sous-titres français.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">10,000+</span>
+                    <span class="stat-label">Anime</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">500,000+</span>
+                    <span class="stat-label">Épisodes</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Streaming</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filtres -->
+    <section class="filters-section">
+        <div class="filter-tags">
+            <span class="filter-tag active">Tous</span>
+            <span class="filter-tag">Action</span>
+            <span class="filter-tag">Aventure</span>
+            <span class="filter-tag">Comédie</span>
+            <span class="filter-tag">Drame</span>
+            <span class="filter-tag">Fantaisie</span>
+            <span class="filter-tag">Horreur</span>
+            <span class="filter-tag">Mystère</span>
+            <span class="filter-tag">Romance</span>
+            <span class="filter-tag">Sci-Fi</span>
+            <span class="filter-tag">Shonen</span>
+            <span class="filter-tag">Shojo</span>
+        </div>
+    </section>
+
+    <!-- Anime Tendances -->
+    <section class="anime-section" id="trending">
+        <div class="section-header">
+            <h2 class="section-title">Anime en Tendances</h2>
+            <a href="#more" class="btn btn-secondary">Voir plus <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="anime-grid">
+            <!-- Anime 1 -->
+            <div class="anime-card reveal">
+                <div class="card-badge popular">POPULAIRE</div>
+                <div class="card-image">
+                    <div style="background: linear-gradient(135deg, #ff6b6b, #ee5a24); width: 100%; height: 100%;"></div>
+                    <div class="card-overlay">
+                        <a href="#" class="watch-btn">
+                            <i class="fas fa-play"></i> Regarder
+                        </a>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Attack on Titan: Final Season</h3>
+                    <div class="card-meta">
+                        <span>S4 • 16 épisodes</span>
+                        <span class="card-rating">★ 9.2</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Anime 2 -->
+            <div class="anime-card reveal">
+                <div class="card-badge new">NOUVEAU</div>
+                <div class="card-image">
+                    <div style="background: linear-gradient(135deg, #48dbfb, #0abde3); width: 100%; height: 100%;"></div>
+                    <div class="card-overlay">
+                        <a href="#" class="watch-btn">
+                            <i class="fas fa-play"></i> Regarder
+                        </a>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Demon Slayer: Swordsmith Village</h3>
+                    <div class="card-meta">
+                        <span>S3 • 11 épisodes</span>
+                        <span class="card-rating">★ 9.0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Anime 3 -->
+            <div class="anime-card reveal">
+                <div class="card-image">
+                    <div style="background: linear-gradient(135deg, #1dd1a1, #10ac84); width: 100%; height: 100%;"></div>
+                    <div class="card-overlay">
+                        <a href="#" class="watch-btn">
+                            <i class="fas fa-play"></i> Regarder
+                        </a>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Jujutsu Kaisen Season 2</h3>
+                    <div class="card-meta">
+                        <span>S2 • 23 épisodes</span>
+                        <span class="card-rating">★ 8.9</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Anime 4 -->
+            <div class="anime-card reveal">
+                <div class="card-image">
+                    <div style="background: linear-gradient(135deg, #f368e0, #ff9ff3); width: 100%; height: 100%;"></div>
+                    <div class="card-overlay">
+                        <a href="#" class="watch-btn">
+                            <i class="fas fa-play"></i> Regarder
+                        </a>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">My Hero Academia Season 6</h3>
+                    <div class="card-meta">
+                        <span>S6 • 25 épisodes</span>
+                        <span class="card-rating">★ 8.7</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Anime 5 -->
+            <div class="anime-card reveal">
+                <div class="card-badge new">NOUVEAU</div>
+                <div class="card-image">
+                    <div style="background: linear-gradient(135deg, #ff9f43, #feca57); width: 100%; height: 100%;"></div>
+                    <div class="card-overlay">
+                        <a href="#" class="watch-btn">
+                            <i class="fas fa-play"></i> Regarder
+                        </a>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Chainsaw Man</h3>
+                    <div class="card-meta">
+                        <span>S1 • 12 épisodes</span>
+                        <span class="card-rating">★ 8.8</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Anime 6 -->
+            <div class="anime-card reveal">
+                <div class="card-image">
+                    <div style="background: linear-gradient(135deg, #54a0ff, #2e86de); width: 100%; height: 100%;"></div>
+                    <div class="card-overlay">
+                        <a href="#" class="watch-btn">
+                            <i class="fas fa-play"></i> Regarder
+                        </a>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Spy x Family Part 2</h3>
+                    <div class="card-meta">
+                        <span>Part 2 • 12 épisodes</span>
+                        <span class="card-rating">★ 9.1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Anime Populaires -->
+    <section class="anime-section" id="popular" style="background: rgba(0,0,0,0.3);">
+        <div class="section-header">
+            <h2 class="section-title">Anime les Plus Populaires</h2>
+            <a href="#more" class="btn btn-secondary">Voir plus <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="anime-grid">
+            <!-- Anime 7 à 12 -->
+            <div class="anime-card reveal">
+                <div class="card-badge popular">TOP</div>
+                <div class="card-image">
+                    <div style="background: linear-gradient(135deg, #5f27cd, #341f97); width: 100%; height: 100%;"></div>
+                    <div class="card-overlay">
+                        <a href="#" class="watch-btn">
+                            <i class="fas fa-play"></i> Regarder
+                        </a>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">One Piece: Wano Country</h3>
+                    <div class="card-meta">
+                        <span>S21 • 150+ épisodes</span>
+                        <span class="card-rating">★ 9.4</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Plus d'anime... -->
+        </div>
+    </section>
+
+    <!-- Player Section -->
+    <section class="player-section" id="player">
+        <div class="section-header">
+            <h2 class="section-title">Regarder Maintenant</h2>
+        </div>
+        
+        <div class="player-container">
+            <div class="video-placeholder">
+                <i class="fas fa-play-circle"></i>
+                <h3>Sélectionnez un épisode pour commencer</h3>
+                <p>Qualité HD • Sous-titres FR disponibles</p>
+            </div>
+            
+            <div class="player-controls">
+                <div>
+                    <span style="color: var(--text); font-weight: 600;">Attack on Titan S4 E16</span>
+                    <span style="color: var(--text-muted); margin-left: 15px;">Durée: 24:30</span>
+                </div>
+                <div>
+                    <button class="btn btn-secondary" style="margin-right: 10px;">
+                        <i class="fas fa-backward"></i> Précédent
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-play"></i> Lecture
+                    </button>
+                    <button class="btn btn-secondary" style="margin-left: 10px;">
+                        Suivant <i class="fas fa-forward"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="episode-list">
+                <!-- Épisodes 1-10 -->
+                <div class="episode-btn active">Épisode 1</div>
+                <div class="episode-btn">Épisode 2</div>
+                <div class="episode-btn">Épisode 3</div>
+                <div class="episode-btn">Épisode 4</div>
+                <div class="episode-btn">Épisode 5</div>
+                <div class="episode-btn">Épisode 6</div>
+                <div class="episode-btn">Épisode 7</div>
+                <div class="episode-btn">Épisode 8</div>
+                <div class="episode-btn">Épisode 9</div>
+                <div class="episode-btn">Épisode 10</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>Animettyes</h4>
+                <p>Votre portail ultime pour découvrir et regarder des anime. Streaming HD, sous-titres français et une communauté active.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-reddit"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                    <li><a href="#trending"><i class="fas fa-chevron-right"></i> Tendances</a></li>
+                    <li><a href="#popular"><i class="fas fa-chevron-right"></i> Populaires</a></li>
+                    <li><a href="#new"><i class="fas fa-chevron-right"></i> Nouveautés</a></li>
+                    <li><a href="#genres"><i class="fas fa-chevron-right"></i> Genres</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Légal</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Conditions d'utilisation</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Politique de confidentialité</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> DMCA</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Genres Populaires</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Shonen</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Shojo</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Seinen</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Isekai</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Mecha</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Animettyes. Tous droits réservés. | Ce site est un projet démonstration créé par Websy 2.0.1</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; color: #666;">Tous les contenus sont la propriété de leurs détenteurs respectifs.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            setupSmoothScroll();
+            setupAnimeFilters();
+            setupPlayerControls();
+            setupScrollAnimations();
+            setupSearchFunctionality();
+            setupEpisodeSelection();
+        });
+
+        // Navigation smooth scroll
+        function setupSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Filtres d'anime
+        function setupAnimeFilters() {
+            const filterTags = document.querySelectorAll('.filter-tag');
+            const animeCards = document.querySelectorAll('.anime-card');
+            
+            filterTags.forEach(tag => {
+                tag.addEventListener('click', function() {
+                    // Retirer la classe active de tous les tags
+                    filterTags.forEach(t => t.classList.remove('active'));
+                    // Ajouter la classe active au tag cliqué
+                    this.classList.add('active');
+                    
+                    const filterValue = this.textContent.toLowerCase();
+                    
+                    // Filtrer les cartes d'anime
+                    animeCards.forEach(card => {
+                        if(filterValue === 'tous') {
+                            card.style.display = 'block';
+                        } else {
+                            // Dans une vraie application, vous auriez des attributs de données sur les cartes
+                            // Pour cet exemple, on simule le filtrage
+                            if(Math.random() > 0.5) {
+                                card.style.display = 'block';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+        }
+
+        // Contrôles du lecteur
+        function setupPlayerControls() {
+            const playBtn = document.querySelector('.player-controls .btn-primary');
+            const videoPlaceholder = document.querySelector('.video-placeholder');
+            
+            playBtn.addEventListener('click', function() {
+                videoPlaceholder.innerHTML = `
+                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #000;">
+                        <div style="text-align: center;">
+                            <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; animation: pulse 2s infinite;">
+                                <i class="fas fa-play" style="color: white; font-size: 2rem;"></i>
+                            </div>
+                            <h3 style="color: white; margin-bottom: 10px;">Lecture en cours...</h3>
+                            <p style="color: var(--text-muted);">Simulation de lecture vidéo</p>
+                            <div style="margin-top: 20px; width: 80%; height: 4px; background: rgba(255,255,255,0.1); margin: 20px auto; border-radius: 2px;">
+                                <div style="width: 30%; height: 100%; background: var(--primary); border-radius: 2px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                playBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+                playBtn.classList.remove('btn-primary');
+                playBtn.classList.add('btn-secondary');
+                
+                // Revert after 5 seconds for demo
+                setTimeout(() => {
+                    videoPlaceholder.innerHTML = `
+                        <i class="fas fa-play-circle"></i>
+                        <h3>Sélectionnez un épisode pour commencer</h3>
+                        <p>Qualité HD • Sous-titres FR disponibles</p>
+                    `;
+                    playBtn.innerHTML = '<i class="fas fa-play"></i> Lecture';
+                    playBtn.classList.remove('btn-secondary');
+                    playBtn.classList.add('btn-primary');
+                }, 5000);
+            });
+        }
+
+        // Sélection d'épisodes
+        function setupEpisodeSelection() {
+            const episodeBtns = document.querySelectorAll('.episode-btn');
+            
+            episodeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Retirer la classe active de tous les boutons
+                    episodeBtns.forEach(b => b.classList.remove('active'));
+                    // Ajouter la classe active au bouton cliqué
+                    this.classList.add('active');
+                    
+                    // Mettre à jour le titre de l'épisode
+                    const episodeNum = this.textContent;
+                    document.querySelector('.player-controls span:first-child').textContent = 
+                        `Attack on Titan S4 ${episodeNum}`;
+                });
+            });
+        }
+
+        // Fonctionnalité de recherche
+        function setupSearchFunctionality() {
+            const searchInput = document.querySelector('.search-input');
+            const searchBtn = document.querySelector('.search-btn');
+            
+            searchBtn.addEventListener('click', function() {
+                performSearch();
+            });
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if(e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.trim();
+                if(searchTerm) {
+                    alert(`Recherche pour: "${searchTerm}"\n\nDans une application réelle, cela chargerait les résultats correspondants.`);
+                    searchInput.value = '';
+                }
+            }
+        }
+
+        // Animations au scroll
+        function setupScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.reveal').forEach(element => {
+                observer.observe(element);
+            });
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.site-header');
+            if(window.scrollY > 100) {
+                header.style.padding = '10px 0';
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.4)';
+            } else {
+                header.style.padding = '15px 0';
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
+            }
+        });
+
+        // Update today's date for demo
+        function updateDate() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.querySelector('.current-date').textContent = now.toLocaleDateString('fr-FR', options);
+        }
+        
+        updateDate();
+    </script>
+</body>
+</html>
